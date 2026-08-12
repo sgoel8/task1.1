@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BMI Calculator</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- Main Container -->
+    <div class="max-w-md mx-auto mt-10 bg-white p-6 rounded-lg shadow-lg">
+
+        <h1 class="text-3xl font-bold text-center text-blue-600">
+            BMI Calculator
+        </h1>
+
+        <!-- Weight -->
+        <label class="mt-6 mb-2 font-medium">
+            Weight (kg)
+        </label>
+
+        <input
+            type="number"
+            id="weight"
+            placeholder="Enter weight"
+            class="w-full border border-gray-300 rounded-lg p-3"
+        >
+
+        <!-- Height -->
+        <label class="block mt-4 mb-2 font-medium">
+            Height (cm)
+        </label>
+
+        <input
+            type="number"
+            id="height"
+            placeholder="Enter height"
+            class="w-full border border-gray-300 rounded-lg p-3"
+        >
+
+        <!-- Button -->
+        <button
+            onclick="calculateBMI()"
+            class="w-full mt-5 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
+
+            Calculate BMI
+
+        </button>
+
+        <!-- Result -->
+        <div class="mt-6 bg-gray-100 p-4 rounded-lg text-center">
+
+            <p class="text-gray-500">
+                Your BMI
+            </p>
+
+            <p id="result" class="text-3xl font-bold text-blue-600">
+                --
+            </p>
+
+            <p id="message" class="mt-2 font-medium"></p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function calculateBMI() {
+
+            let weight = document.getElementById("weight").value;
+            let height = document.getElementById("height").value;
+
+            // Convert cm to metres
+            height = height / 100;
+
+            // BMI formula
+            let bmi = weight / (height * height);
+
+            // Display BMI
+            document.getElementById("result").innerText =
+                bmi.toFixed(2);
+
+            // Display category
+            let message = "";
+
+            if (bmi < 18.5) {
+                message = "Underweight";
+            }
+            else if (bmi < 25) {
+                message = "Normal";
+            }
+            else if (bmi < 30) {
+                message = "Overweight";
+            }
+            else {
+                message = "Obese";
+            }
+
+            document.getElementById("message").innerText = message;
+        }
+
+    </script>
+
+</body>
+</html>
